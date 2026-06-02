@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJAW — Job Search Dashboard</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a212b; --line:#2a333f; --fg:#e6edf3; --mut:#8b98a5;
+          --accent:#4f8cff; --good:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+         background:var(--bg); color:var(--fg); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex;
+           align-items:center; justify-content:space-between; }
+  h1 { font-size:18px; margin:0; }
+  .sub { color:var(--mut); font-size:13px; }
+  main { padding:24px 28px; max-width:1100px; margin:0 auto; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .stat .n { font-size:30px; font-weight:700; }
+  .stat .l { color:var(--mut); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  section { margin-top:28px; }
+  section h2 { font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut);
+               border-bottom:1px solid var(--line); padding-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td,th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--mut); font-weight:600; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; }
+  .pill.ready,.pill.submitted { background:rgba(63,185,80,.15); color:var(--good); }
+  .pill.unknown,.pill.unavailable { background:rgba(210,153,34,.15); color:var(--warn); }
+  .pill.failed { background:rgba(248,81,73,.15); color:var(--bad); }
+  .activity { font-size:15px; }
+  .activity b { color:var(--accent); }
+  a { color:var(--accent); text-decoration:none; }
+  .muted { color:var(--mut); }
+  .dot { height:8px; width:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Autonomous Job Acquisition Workspace</h1>
+    <div class="sub">Live view of your agent's job search · auto-refreshes every 5s</div>
+  </div>
+  <div class="sub" id="updated">—</div>
+</header>
+<main>
+  <div class="grid" id="stats"></div>
+
+  <section>
+    <h2>Current activity</h2>
+    <div class="card activity" id="activity">Loading…</div>
+  </section>
+
+  <section>
+    <h2>Portals</h2>
+    <div class="card" id="portals"><span class="muted">—</span></div>
+  </section>
+
+  <section>
+    <h2>Recent applications</h2>
+    <div class="card"><table id="apps"><thead><tr>
+      <th>When</th><th>Company</th><th>Role</th><th>Portal</th><th>Status</th>
+    </tr></thead><tbody><tr><td colspan="5" class="muted">No applications yet.</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Generated resumes</h2>
+    <div class="card"><table id="resumes"><thead><tr>
+      <th>When</th><th>Company</th><th>Role</th><th>File</th>
+    </tr></thead><tbody><tr><td colspan="4" class="muted">None yet.</td></tr></tbody></table></div>
+  </section>
+</main>
+
+<script>
+const STAT_DEFS = [
+  ["jobs_found","Jobs found"], ["applications_submitted","Applications"],
+  ["interviews","Interviews"], ["offers","Offers"], ["rejections","Rejections"],
+];
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+async function refresh(){
+  let d;
+  try { d = await (await fetch("/api/summary",{cache:"no-store"})).json(); }
+  catch(e){ document.getElementById("updated").textContent="server offline"; return; }
+
+  document.getElementById("updated").textContent = "updated " + new Date().toLocaleTimeString();
+
+  document.getElementById("stats").innerHTML = STAT_DEFS.map(([k,l])=>
+    `<div class="card stat"><div class="n">${d[k]??0}</div><div class="l">${l}</div></div>`).join("");
+
+  const rs = d.run_state||{}, br = rs.browser||{};
+  const task = rs.current_task ? `<b>${esc(rs.current_task)}</b>` : "<span class='muted'>idle</span>";
+  document.getElementById("activity").innerHTML =
+    `Task: ${task}` +
+    (rs.current_portal?` · portal <b>${esc(rs.current_portal)}</b>`:"") +
+    `<br><span class="muted">Browser:</span> <span class="pill ${esc(br.status||'unknown')}">${esc(br.status||'unknown')}</span> `+
+    (br.mcp_url?`<span class="muted">${esc(br.mcp_url)}</span>`:"");
+
+  const portals = d.portals||[];
+  document.getElementById("portals").innerHTML = portals.length
+    ? portals.map(p=>`<span class="pill ready" style="margin-right:8px"><span class="dot" style="background:var(--good)"></span>${esc(p)}</span>`).join("")
+    : "<span class='muted'>No portals configured.</span>";
+
+  const apps = d.recent_applications||[];
+  document.querySelector("#apps tbody").innerHTML = apps.length ? apps.map(a=>
+    `<tr><td>${esc((a.created_at||"").slice(0,16))}</td><td>${esc(a.company)}</td>`+
+    `<td>${esc(a.role)}</td><td>${esc(a.portal)}</td>`+
+    `<td><span class="pill ${esc(a.status||'unknown')}">${esc(a.status||'unknown')}</span></td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted">No applications yet.</td></tr>`;
+
+  const res = (d.resumes||[]).slice().reverse();
+  document.querySelector("#resumes tbody").innerHTML = res.length ? res.map(r=>
+    `<tr><td>${esc((r.created_at||"").slice(0,16))}</td><td>${esc(r.company)}</td>`+
+    `<td>${esc(r.role)}</td><td>${r.pdf?`<a href="/${esc(r.pdf)}">PDF</a>`:'<span class="muted">—</span>'}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="muted">None yet.</td></tr>`;
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

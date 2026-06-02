@@ -1,0 +1,30 @@
+{
+  "_comment": "Review and copy to .claude/settings.json to make BrowserOS auto-start on every session and to pre-approve the workspace's own commands. Until then, the agent still starts BrowserOS itself (CLAUDE.md step 0) and bin/browser.sh bootstraps it lazily on first use.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "nohup bash bin/bootstrap-browseros.sh --quiet >logs/bootstrap.log 2>&1 & echo 'AJAW: BrowserOS bootstrap launched in background. Read CLAUDE.md to operate the workspace.'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash bin/bootstrap-browseros.sh:*)",
+      "Bash(bin/browser.sh:*)",
+      "Bash(bash bin/browser.sh:*)",
+      "Bash(python3 bin/state.py:*)",
+      "Bash(python3 bin/score_job.py:*)",
+      "Bash(python3 bin/build_resume.py:*)",
+      "Bash(python3 bin/build_cover_letter.py:*)",
+      "Bash(python3 bin/gen_report.py:*)",
+      "Bash(python3 bin/dashboard_server.py:*)",
+      "Bash(browseros-cli:*)",
+      "Bash(pdflatex:*)"
+    ]
+  }
+}

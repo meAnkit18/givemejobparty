@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "steps": {
+    "personal_information": false,
+    "professional_information": false,
+    "education_information": false,
+    "job_preferences": false,
+    "application_preferences": false,
+    "resume_collected": false,
+    "portals_connected": [],
+    "gmail_connected": false,
+    "overleaf_connected": false
+  }
+}

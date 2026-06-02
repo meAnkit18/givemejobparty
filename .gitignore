@@ -1,0 +1,35 @@
+# ── Large binaries ───────────────────────────────────────────────
+# BrowserOS.AppImage is ~287MB (over GitHub's 100MB limit). Ship it
+# separately (release asset / download) and drop it in the repo root.
+BrowserOS.AppImage
+*.AppImage
+
+# ── Personal data (PII) — never commit ──────────────────────────
+# Written during onboarding; *.example.json templates ARE committed.
+config/profile.json
+config/preferences.json
+
+# ── Memory / runtime state (fills with personal activity) ───────
+data/*.json
+!data/.gitkeep
+
+# ── Generated output ────────────────────────────────────────────
+resumes/*
+!resumes/.gitkeep
+cover_letters/*
+!cover_letters/.gitkeep
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# ── Machine-local Claude Code config ────────────────────────────
+.claude/settings.local.json
+# .mcp.json holds the per-machine BrowserOS port; bootstrap regenerates it.
+.mcp.json
+
+# ── Python / OS cruft ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp

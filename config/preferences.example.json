@@ -1,0 +1,16 @@
+{
+  "desired_roles": ["Backend Engineer", "Software Engineer", "Platform Engineer"],
+  "desired_seniority": ["Mid", "Senior"],
+  "desired_industries": ["SaaS", "Fintech", "Developer Tools"],
+  "remote": true,
+  "hybrid": true,
+  "onsite": false,
+  "preferred_countries": ["United States"],
+  "preferred_cities": ["San Francisco", "Remote"],
+  "salary_expectation": "150000",
+  "employment_type": ["Full-time"],
+  "max_applications_per_day": 25,
+  "application_strategy": "balanced",
+  "min_score_to_apply": 65,
+  "enabled_portals": ["linkedin", "indeed", "wellfound"]
+}

@@ -1,0 +1,47 @@
+{
+  "full_name": "Jane Developer",
+  "email": "jane.dev@example.com",
+  "phone": "+1 555 0100",
+  "country": "United States",
+  "state": "California",
+  "city": "San Francisco",
+  "current_location": "San Francisco, CA",
+  "work_authorization": "US Citizen",
+  "current_role": "Backend Software Engineer",
+  "years_of_experience": 5,
+  "summary": "Backend engineer focused on reliable, scalable distributed systems.",
+  "skills": ["Python", "Go", "PostgreSQL", "Distributed Systems", "REST APIs", "System Design"],
+  "technologies": ["Docker", "Kubernetes", "AWS", "Redis", "Kafka", "Terraform"],
+  "certifications": ["AWS Solutions Architect Associate"],
+  "achievements": ["Cut p99 latency 40% on the payments service"],
+  "portfolio": "https://jane.dev",
+  "github": "github.com/janedev",
+  "linkedin": "linkedin.com/in/janedev",
+  "experience": [
+    {
+      "role": "Senior Backend Engineer",
+      "company": "Acme Cloud",
+      "dates": "2021–Present",
+      "bullets": [
+        "Led migration of the billing platform to event-driven microservices.",
+        "Reduced infrastructure cost 25% through autoscaling and caching."
+      ]
+    },
+    {
+      "role": "Backend Engineer",
+      "company": "DataWorks",
+      "dates": "2019–2021",
+      "bullets": [
+        "Built high-throughput ingestion pipelines processing 2B events/day."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. Computer Science",
+      "university": "State University",
+      "graduation_year": "2019",
+      "gpa": "3.8"
+    }
+  ]
+}

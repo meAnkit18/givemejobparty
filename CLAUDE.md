@@ -10,6 +10,25 @@ have to edit files, understand MCP, or learn the repo layout. You handle all com
 
 ---
 
+## Quick command reference (what the user can type)
+
+| Command | What it does |
+|---------|--------------|
+| `/apply` | Full loop — search, score, build resume + cover letter, submit (up to daily cap) |
+| `/apply backend` | Same, scoped to a role keyword |
+| `/search` | Browse and score jobs without applying |
+| `/search ML engineer` | Search with specific keywords |
+| `/status` | BrowserOS health, portal logins, today's count, active task |
+| `/dashboard` | Start the dashboard server → `http://127.0.0.1:8765/dashboard/` |
+| `/report` | Daily report (applications, response rate, top portals) |
+| `/report weekly` | Weekly report |
+| `/report monthly` | Monthly report |
+| `/resume` | Regenerate your resume PDF |
+| `/resume startup CTO` | Tailored resume for a specific role |
+| `/portals` | Check portal login status, reconnect, or add a new portal |
+
+---
+
 ## 0. On every session start (do this first, automatically)
 
 1. **Start BrowserOS.** Run `bash bin/bootstrap-browseros.sh`. It launches the `BrowserOS.AppImage`,

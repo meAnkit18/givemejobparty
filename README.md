@@ -10,6 +10,20 @@ submits applications, tracks results, and reports. Your only interfaces are **ch
 3. Log in once to your job portals when asked (sessions are remembered).
 4. Say: **“Apply for backend jobs.”** Watch progress at <http://127.0.0.1:8765/dashboard/>.
 
+## Commands you can type to the agent
+
+| Command | What it does |
+|---------|--------------|
+| `/apply` | Full loop — search, score, tailor, submit (up to daily cap) |
+| `/apply backend` | Same, scoped to a keyword |
+| `/search` | Discover & score jobs without submitting |
+| `/status` | BrowserOS health, portal logins, today's count |
+| `/dashboard` | Start the live dashboard → http://127.0.0.1:8765/dashboard/ |
+| `/report` | Daily performance report |
+| `/report weekly` | Weekly report |
+| `/resume` | Rebuild your resume PDF |
+| `/portals` | Check/reconnect portal sessions; add new portals |
+
 ## What's inside (you never need to edit these)
 - `CLAUDE.md` — the agent's operating manual.
 - `bin/` — bootstrap + browser wrapper + scoring / resume / cover‑letter / report / dashboard scripts.

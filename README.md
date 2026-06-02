@@ -23,6 +23,7 @@ submits applications, tracks results, and reports. Your only interfaces are **ch
 | `/report weekly` | Weekly report |
 | `/resume` | Rebuild your resume PDF |
 | `/portals` | Check/reconnect portal sessions; add new portals |
+| `/onboarding` | Run or re-run the setup wizard (profile, resume, portals) |
 
 ## What's inside (you never need to edit these)
 - `CLAUDE.md` — the agent's operating manual.

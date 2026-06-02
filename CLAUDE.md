@@ -26,6 +26,7 @@ have to edit files, understand MCP, or learn the repo layout. You handle all com
 | `/resume` | Regenerate your resume PDF |
 | `/resume startup CTO` | Tailored resume for a specific role |
 | `/portals` | Check portal login status, reconnect, or add a new portal |
+| `/onboarding` | Run (or re-run) the onboarding wizard — profile, preferences, resume, portals |
 
 ---
 
